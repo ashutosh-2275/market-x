@@ -1,174 +1,157 @@
-# Market-X
+# MERN Stack Doctor Appointment Booking App
 
-Market-X is a modern, full-stack marketplace web application where users can explore, list, and purchase products with ease and efficiency. It features user authentication, product management, profile settings, and a responsive UI built with React and Tailwind CSS.
-
----
-
-## Features
-
-- **User Authentication:** Sign up, log in, and log out securely.
-- **Profile Management:** Update phone number and profile picture.
-- **Product Listings:** Browse, add, and view product details.
-- **Cart & Requests:** Add products to cart and manage requests.
-- **Responsive Design:** Works well on desktop and mobile devices.
-- **Image Uploads:** Upload and preview profile and product images.
-- **Protected Routes:** Only authenticated users can access certain pages.
+A **full-featured Doctor Appointment Booking Application** built using the **MERN stack** (MongoDB, Express, React, Node.js). This system provides role-based dashboards for **Users (Patients)**, **Doctors**, and **Admins** with a clean and responsive UI built using **Ant Design**. It integrates **Redux Toolkit** for state management, **JWT authentication**, and supports real-time **notifications**.
 
 ---
 
-## Tech Stack
+## 🚀 Features
 
-- **Frontend:** React, React Router, Tailwind CSS
-- **Backend:** Node.js, Express
-- **Database:** MongoDB (with Mongoose)
-- **Image Hosting:** Cloudinary
-- **Authentication:** JWT, HTTP-only cookies
+### 🔑 Authentication & Security
+- JWT-based authentication (Login, Signup, Logout)
+- Password hashing with bcrypt
+- Role-based access control (User, Doctor, Admin)
+- Secure session management with token validation
+
+### 👨‍⚕️ User (Patient) Features
+- Register and login securely
+- Search and view doctors by specialization
+- Book and manage appointments
+- Receive real-time appointment notifications
+- View appointment history
+
+### 🩺 Doctor Features
+- Apply for a doctor account (approval by admin required)
+- Manage profile (specialization, timings, availability)
+- Accept or reject appointment requests
+- View upcoming and past appointments
+- Get notified of new bookings
+
+### 🛠 Admin Features
+- Manage users (approve, block, delete accounts)
+- Approve/reject doctor applications
+- Manage doctors and appointments
+- Notifications for critical actions
+- Admin dashboard with user/doctor statistics
+
+### 🎨 UI & UX
+- Responsive design with **Ant Design (AntD)**
+- Modern layouts and components
+- Clear role-based navigation
+- Notifications and alerts for all actions
 
 ---
 
-## Folder Structure
+## 🛠 Tech Stack
+
+| Layer        | Technologies |
+|--------------|--------------|
+| Frontend     | React.js, Redux Toolkit, Ant Design |
+| Backend      | Node.js, Express.js |
+| Database     | MongoDB (Mongoose ORM) |
+| Authentication | JWT, bcrypt.js |
+| State Management | Redux Toolkit |
+| Notifications | Custom notification system with AntD |
+
+---
+
+## 📂 Project Structure
 
 ```
-Market-X/
-├── Market-X/
-│   ├── client/         # React frontend
-│   │   ├── src/
-│   │   │   ├── components/
-│   │   │   ├── pages/
-│   │   │   ├── api/
-│   │   │   └── App.jsx
-│   │   └── ...
-│   └── server/         # Express backend
-│       ├── controllers/
-│       ├── models/
-│       ├── routes/
-│       └── ...
+doctor-appointment-app/
+├── backend/          # Node.js + Express server
+│   ├── models/       # Mongoose models
+│   ├── routes/       # API routes
+│   ├── controllers/  # Business logic
+│   ├── middlewares/  # Auth & role validation
+│   └── server.js     # App entry point
+│
+├── frontend/         # React + Redux client
+│   ├── src/
+│   │   ├── components/  # Reusable UI components
+│   │   ├── pages/       # Pages (User, Doctor, Admin)
+│   │   ├── redux/       # Redux Toolkit slices
+│   │   ├── utils/       # Helper functions
+│   │   └── App.js
+│   └── public/
+│
 └── README.md
 ```
 
 ---
 
-## Getting Started
+## ⚙️ Setup & Installation
 
 ### Prerequisites
-
 - Node.js (v16+ recommended)
-- npm or yarn
 - MongoDB instance (local or cloud)
-- Cloudinary account (for image uploads)
+- Git
 
----
-
-### 1. Clone the Repository
+### Steps
 
 ```bash
-git clone https://github.com/yourusername/market-x.git
-cd market-x/Market-X
-```
+# Clone the repository
+git clone https://github.com/your-username/doctor-appointment-app.git
+cd doctor-appointment-app
 
----
-
-### 2. Backend Setup
-
-```bash
-cd server
+# Backend setup
+cd backend
 npm install
-```
+cp .env.example .env   # Update MongoDB URI, JWT secret, etc.
+npm run dev            # Start backend on http://localhost:5000
 
-#### Create a `.env` file in `/server` with:
-
-```
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret
-CLOUDINARY_CLOUD_NAME=your_cloud_name
-CLOUDINARY_API_KEY=your_api_key
-CLOUDINARY_API_SECRET=your_api_secret
-NODE_ENV=development
-```
-
-#### Start the backend server
-
-```bash
-npm run dev
-```
-
----
-
-### 3. Frontend Setup
-
-```bash
-cd ../client
+# Frontend setup
+cd ../frontend
 npm install
-```
-
-#### Start the frontend
-
-```bash
-npm start
+npm start              # Start frontend on http://localhost:3000
 ```
 
 ---
 
-## Usage
+## 📡 API Endpoints
 
-- Visit `http://localhost:3000` in your browser.
-- Sign up for a new account or log in.
-- Browse products, add new products, update your profile, and manage your cart.
+### Auth
+- `POST /api/user/register` — Register a new user
+- `POST /api/user/login` — User login
+- `GET /api/user/profile` — Get logged-in user profile
 
----
+### Doctor
+- `POST /api/doctor/apply` — Apply for a doctor account
+- `GET /api/doctor/appointments` — Fetch doctor appointments
+- `PUT /api/doctor/update` — Update doctor profile
 
-## Key Files
-
-- **client/src/App.jsx**: Main React Router setup.
-- **client/src/pages/Home.jsx**: Home page with product listing and "Get Started" button.
-- **client/src/components/Signin.jsx**: Signup form with image upload and preview.
-- **client/src/pages/Profile.jsx**: User profile page for updating phone and profile picture.
-- **server/controllers/user.controller.js**: User registration, login, and profile update logic.
-
----
-
-## API Endpoints
-
-### Auth & User
-
-- `POST /user/register` — Register a new user
-- `POST /user/login` — Login
-- `POST /user/logout` — Logout
-- `GET /user/check` — Get current logged-in user
-- `PUT /user/update-profile` — Update phone number and profile picture
-
-### Products
-
-- `GET /product/all` — Get all products
-- `GET /product/:id` — Get product details
-- `POST /product/add` — Add a new product
+### Admin
+- `GET /api/admin/users` — Get all users
+- `GET /api/admin/doctors` — Get all doctors
+- `PUT /api/admin/approve-doctor/:id` — Approve doctor
+- `DELETE /api/admin/delete-user/:id` — Delete a user
 
 ---
 
-## Customization
+## 📸 Screenshots
 
-- **Profile Picture Default:** Change `/src/assets/profile1.jpeg` for the default avatar.
-- **Requests Badge:** Update logic in Navbar for real request counts.
-- **Styling:** Tailwind CSS classes can be customized in each component.
-
----
-
-## Contributing
-
-Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
+_Add screenshots of:_
+- Login / Signup page
+- User dashboard (appointments & booking)
+- Doctor dashboard (appointments & profile)
+- Admin dashboard (manage users & doctors)
 
 ---
 
-## License
+## 🤝 Contributing
 
-[MIT](LICENSE)
+Contributions are welcome!  
+Please fork this repo, create a feature branch, and submit a pull request.  
 
 ---
 
-## Acknowledgements
+## 📜 License
 
-- [React](https://reactjs.org/)
-- [Express](https://expressjs.com/)
-- [MongoDB](https://www.mongodb.com/)
-- [Cloudinary](https://cloudinary.com/)
-- [Tailwind CSS](https://tailwindcss.com/)
+This project is licensed under the MIT License.
+
+---
+
+## 📧 Contact
+
+For questions or suggestions, contact:  
+**Your Name** — [your-email@example.com]  
+GitHub: [your-username](https://github.com/your-username)
